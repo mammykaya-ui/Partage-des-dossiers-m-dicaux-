@@ -55,7 +55,9 @@ def create_app():
 
     return app
 
+# Crée l'application pour Gunicorn
+app = create_app()
+
 
 if __name__ == "__main__":
-    application = create_app()
-    application.run(debug=Config.FLASK_ENV == "development")
+    app.run(debug=Config.FLASK_ENV == "development")
