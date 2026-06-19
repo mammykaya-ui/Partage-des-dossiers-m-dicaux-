@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: santepartage
+    env: python
+    region: fra
+    plan: starter
+    buildCommand: ""
+    startCommand: gunicorn app:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////opt/render/project/src/database/medical_platform.db

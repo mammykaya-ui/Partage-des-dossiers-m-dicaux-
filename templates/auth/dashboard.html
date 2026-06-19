@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord - SantéPartage{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h4">Bonjour, {{ user.get_full_name() }}</h1>
+                <p class="text-muted">
+                    Vous êtes connecté en tant que
+                    <strong>{{ user.role }}</strong>
+                    {% if user.health_facility %}
+                        au sein de <strong>{{ user.health_facility.name }}</strong>.
+                    {% endif %}
+                </p>
+
+                <p>
+                    Cette étape confirme que l'authentification Flask-Login fonctionne correctement.
+                    Les prochaines fonctionnalités ajouteront les patients, les dossiers médicaux et le partage sécurisé.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                Profil
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li><strong>Email :</strong> {{ user.email }}</li>
+                    <li><strong>Rôle :</strong> {{ user.role }}</li>
+                    <li><strong>Structure :</strong> {{ user.health_facility.name if user.health_facility else 'Non renseignée' }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

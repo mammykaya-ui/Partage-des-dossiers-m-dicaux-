@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Dossiers partagés avec moi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dossiers partagés avec moi</h1>
+        <p class="text-muted mb-0">Dossiers acceptés et encore actifs.</p>
+    </div>
+</div>
+
+{% if shares %}
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Dossier</th>
+                        <th>Patient</th>
+                        <th>Structure source</th>
+                        <th>Demandeur</th>
+                        <th>Accepté le</th>
+                        <th>Expiration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for share in shares %}
+                        <tr>
+                            <td>{{ share.medical_record.title }}</td>
+                            <td>{{ share.medical_record.patient.get_full_name() }}</td>
+                            <td>{{ share.from_facility.name }}</td>
+                            <td>{{ share.requested_by.get_full_name() }}</td>
+                            <td>{{ share.accepted_at.strftime('%d/%m/%Y %H:%M') if share.accepted_at else '-' }}</td>
+                            <td>{{ share.expires_at.strftime('%d/%m/%Y %H:%M') if share.expires_at else '-' }}</td>
+                            <td>
+                                <a class="btn btn-sm btn-primary" href="{{ url_for('medical_records.detail', patient_id=share.medical_record.patient.id, record_id=share.medical_record.id) }}">
+                                    Ouvrir
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">Aucun dossier partagé avec vous pour le moment.</div>
+{% endif %}
+{% endblock %}

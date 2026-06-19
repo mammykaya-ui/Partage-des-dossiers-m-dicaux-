@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Demandes envoyées{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Demandes de partage envoyées</h1>
+        <p class="text-muted mb-0">Suivez les dossiers partagés avec d'autres structures.</p>
+    </div>
+</div>
+
+{% if share_requests %}
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Dossier</th>
+                        <th>Destinataire</th>
+                        <th>Structure cible</th>
+                        <th>Demandeur</th>
+                        <th>Statut</th>
+                        <th>Expiration</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for share in share_requests %}
+                        <tr>
+                            <td>{{ share.medical_record.title }}</td>
+                            <td>{{ share.to_user.get_full_name() if share.to_user else 'Toute la structure' }}</td>
+                            <td>{{ share.to_facility.name }}</td>
+                            <td>{{ share.requested_by.get_full_name() }}</td>
+                            <td>
+                                <span class="badge {% if share.status == 'accepted' %}bg-success{% elif share.status == 'rejected' %}bg-danger{% elif share.status == 'revoked' %}bg-secondary{% else %}bg-warning text-dark{% endif %}">
+                                    {{ share.status }}
+                                </span>
+                            </td>
+                            <td>{{ share.expires_at.strftime('%d/%m/%Y %H:%M') if share.expires_at else '-' }}</td>
+                            <td>{{ share.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>
+                                {% if share.status == 'accepted' %}
+                                    <form method="POST" action="{{ url_for('sharing.revoke_request', share_id=share.id) }}" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Révoquer</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">Aucune demande de partage envoyée.</div>
+{% endif %}
+{% endblock %}

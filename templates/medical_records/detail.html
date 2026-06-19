@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record.title }} - SantéPartage{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">{{ record.title }}</h1>
+        <p class="text-muted mb-0">
+            Patient : {{ patient.get_full_name() }} - Structure : {{ record.health_facility.name }}
+        </p>
+    </div>
+
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary" href="{{ url_for('medical_records.edit', patient_id=patient.id, record_id=record.id) }}">
+            Modifier le dossier
+        </a>
+        <a class="btn btn-outline-info" href="{{ url_for('sharing.share_record', record_id=record.id) }}">
+            Partager
+        </a>
+        <a class="btn btn-outline-dark" href="{{ url_for('sharing.access_history', record_id=record.id) }}">
+            Historique
+        </a>
+        <a class="btn btn-outline-primary" href="{{ url_for('medical_records.index', patient_id=patient.id) }}">
+            Retour
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        Résumé du dossier
+    </div>
+    <div class="card-body">
+        <p class="mb-0">{{ record.summary }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Ajouter une consultation
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Motif, observations et date de consultation.</p>
+                <a class="btn btn-outline-primary btn-sm" href="{{ url_for('medical_records.add_consultation', patient_id=patient.id, record_id=record.id) }}">
+                    Ajouter
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Ajouter un diagnostic
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Code et description du diagnostic.</p>
+                <a class="btn btn-outline-success btn-sm" href="{{ url_for('medical_records.add_diagnosis', patient_id=patient.id, record_id=record.id) }}">
+                    Ajouter
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Ajouter un traitement
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Médicament, posologie, durée et consignes.</p>
+                <a class="btn btn-outline-danger btn-sm" href="{{ url_for('medical_records.add_treatment', patient_id=patient.id, record_id=record.id) }}">
+                    Ajouter
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Consultations</div>
+            <div class="card-body">
+                {% if record.consultations %}
+                    <div class="list-group list-group-flush">
+                        {% for consultation in record.consultations %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong>{{ consultation.reason }}</strong>
+                                        <p class="mb-1">{{ consultation.notes or 'Aucune observation.' }}</p>
+                                    </div>
+                                    <small class="text-muted">{{ consultation.consultation_date.strftime('%d/%m/%Y %H:%M') }}</small>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucune consultation ajoutée.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Diagnostics</div>
+            <div class="card-body">
+                {% if record.diagnoses %}
+                    <div class="list-group list-group-flush">
+                        {% for diagnosis in record.diagnoses %}
+                            <div class="list-group-item">
+                                {% if diagnosis.code %}
+                                    <span class="badge bg-success mb-1">{{ diagnosis.code }}</span>
+                                {% endif %}
+                                <p class="mb-0">{{ diagnosis.description }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucun diagnostic ajouté.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Traitements</div>
+            <div class="card-body">
+                {% if record.treatments %}
+                    <div class="list-group list-group-flush">
+                        {% for treatment in record.treatments %}
+                            <div class="list-group-item">
+                                <strong>{{ treatment.medication }}</strong>
+                                <div class="text-muted">{{ treatment.dosage }}{% if treatment.duration %} - {{ treatment.duration }}{% endif %}</div>
+                                <p class="mb-0">{{ treatment.instructions or 'Aucune consigne particulière.' }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucun traitement ajouté.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="POST" action="{{ url_for('medical_records.delete', patient_id=patient.id, record_id=record.id) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer ce dossier médical ?');">
+    <button type="submit" class="btn btn-danger">Supprimer le dossier médical</button>
+</form>
+{% endblock %}

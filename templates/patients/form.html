@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if patient %}Modifier{% else %}Créer{% endif %} - Patient
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h1 class="h5 mb-0">
+                    {% if patient %}Modifier le patient{% else %}Nouveau patient{% endif %}
+                </h1>
+            </div>
+
+            <div class="card-body">
+                {% set action = url_for('patients.edit', patient_id=patient.id) if patient else url_for('patients.create') %}
+
+                <form method="POST" action="{{ action }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ patient.first_name if patient else '' }}" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ patient.last_name if patient else '' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="national_id" class="form-label">Identifiant national</label>
+                            <input type="text" class="form-control" id="national_id" name="national_id" value="{{ patient.national_id if patient else '' }}" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="sex" class="form-label">Sexe</label>
+                            <select class="form-select" id="sex" name="sex" required>
+                                <option value="M" {% if patient and patient.sex == 'M' %}selected{% endif %}>Masculin</option>
+                                <option value="F" {% if patient and patient.sex == 'F' %}selected{% endif %}>Féminin</option>
+                                <option value="Autre" {% if patient and patient.sex == 'Autre' %}selected{% endif %}>Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date_of_birth" class="form-label">Date de naissance</label>
+                            <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" value="{{ patient.date_of_birth if patient else '' }}">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Téléphone</label>
+                            <input type="text" class="form-control" id="phone" name="phone" value="{{ patient.phone if patient else '' }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Adresse</label>
+                        <textarea class="form-control" id="address" name="address" rows="3">{{ patient.address if patient else '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Structure de santé</label>
+                        <input type="text" class="form-control" value="{{ current_user.health_facility.name if current_user.health_facility else '' }}" readonly>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            {% if patient %}Enregistrer{% else %}Créer{% endif %}
+                        </button>
+                        <a class="btn btn-outline-secondary" href="{{ url_for('patients.index') }}">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

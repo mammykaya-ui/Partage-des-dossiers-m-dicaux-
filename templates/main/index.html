@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - SantéPartage{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white rounded-4 shadow-sm border">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+            <span class="badge bg-primary bg-opacity-10 text-primary mb-3">Plateforme médicale sécurisée</span>
+            <h1 class="display-5 fw-bold mb-3">
+                Partage et accès sécurisé aux dossiers médicaux entre structures de santé
+            </h1>
+            <p class="lead text-muted mb-4">
+                Gérez les utilisateurs, les patients, les dossiers médicaux, les consultations, les diagnostics,
+                les traitements et le partage contrôlé entre professionnels de santé.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row gap-2">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">
+                    Créer un compte
+                </a>
+                <a class="btn btn-outline-primary btn-lg" href="{{ url_for('auth.login') }}">
+                    Se connecter
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Fonctionnalités incluses</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Authentification sécurisée avec Flask-Login</li>
+                        <li class="list-group-item">Gestion des médecins et du personnel médical</li>
+                        <li class="list-group-item">Création et consultation des dossiers médicaux</li>
+                        <li class="list-group-item">Consultations, diagnostics et traitements</li>
+                        <li class="list-group-item">Partage sécurisé entre structures de santé</li>
+                        <li class="list-group-item">Historique d'accès et journal d'audit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mt-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Accès contrôlé</h2>
+                <p class="text-muted">Chaque dossier médical est protégé par une authentification et des règles d'accès.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Partage validé</h2>
+                <p class="text-muted">Le destinataire doit accepter la demande avant de consulter le dossier partagé.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Traçabilité</h2>
+                <p class="text-muted">Les accès aux dossiers sont enregistrés pour assurer un suivi transparent.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

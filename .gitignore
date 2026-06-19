@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+venv/
+.env.local
+
+# Fichiers de base SQLite générés localement.
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Fichier conservé pour garder le dossier database dans Git.
+!database/.gitkeep

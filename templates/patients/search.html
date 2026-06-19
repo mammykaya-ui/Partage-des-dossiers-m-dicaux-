@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Recherche inter-établissements - SantéPartage{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3">Recherche inter-établissements</h1>
+    <p class="text-muted">Entrez le nom, le prénom ou l'identifiant national d'un patient pour trouver son parcours de soins.</p>
+
+    <form method="GET" action="{{ url_for('patients.search') }}" class="row g-2">
+        <div class="col-md-8">
+            <input type="text" class="form-control" name="q" value="{{ query }}" placeholder="Ex: Jean Dupont ou identifiant national">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Patients de ma structure</div>
+            <div class="card-body">
+                {% if own_patients %}
+                    <div class="list-group list-group-flush">
+                        {% for patient in own_patients %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong>{{ patient.get_full_name() }}</strong>
+                                        <div class="text-muted small">{{ patient.national_id }}</div>
+                                    </div>
+                                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('patients.detail', patient_id=patient.id) }}">Voir</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucun patient trouvé dans votre structure.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">Patients trouvés dans d'autres hôpitaux</div>
+            <div class="card-body">
+                {% if external_patients %}
+                    <div class="list-group list-group-flush">
+                        {% for item in external_patients %}
+                            {% set patient = item.patient %}
+                            {% set facilities = item.facilities %}
+                            <div class="list-group-item">
+                                <div class="mb-2">
+                                    <strong>{{ patient.get_full_name() }}</strong>
+                                    <div class="text-muted small">{{ patient.national_id }}</div>
+                                </div>
+
+                                {% if facilities %}
+                                    <div class="small text-muted mb-2">
+                                        Hôpital(x) où le patient a déjà été traité :
+                                    </div>
+
+                                    {% for facility in facilities %}
+                                        <div class="card card-body-sm border mb-2">
+                                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                                <div>
+                                                    <strong>{{ facility.name }}</strong>
+                                                    <div class="text-muted small">{{ facility.facility_type }}</div>
+                                                </div>
+
+                                                <form method="POST" action="{{ url_for('sharing.request_facility_access', patient_id=patient.id, facility_id=facility.id) }}">
+                                                    <textarea class="form-control form-control-sm mb-2" name="reason" placeholder="Motif de la demande d'accès"></textarea>
+                                                    <button type="submit" class="btn btn-sm btn-info text-white">
+                                                        Demander accès au dossier
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="alert alert-warning py-2 mb-2">
+                                        Patient trouvé, mais aucun dossier médical retrouvé dans les autres structures.
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucun patient externe trouvé.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

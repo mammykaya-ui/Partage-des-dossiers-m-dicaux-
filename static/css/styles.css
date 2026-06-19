@@ -1,0 +1,38 @@
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    color: #1f2937;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #0d6efd, #0a58ca) !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.03em;
+}
+
+.card {
+    border: none;
+    border-radius: 1rem;
+}
+
+.card-header {
+    border-radius: 1rem 1rem 0 0 !important;
+}
+
+.alert {
+    border-radius: 0.75rem;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.badge {
+    border-radius: 0.5rem;
+}
+
+.btn {
+    border-radius: 0.6rem;
+}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}{{ patient.get_full_name() }} - SantéPartage{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">{{ patient.get_full_name() }}</h1>
+        <p class="text-muted mb-0">Identifiant national : {{ patient.national_id }}</p>
+    </div>
+
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary" href="{{ url_for('patients.edit', patient_id=patient.id) }}">
+            Modifier
+        </a>
+        <a class="btn btn-outline-primary" href="{{ url_for('patients.index') }}">
+            Retour
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Informations personnelles
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Sexe</dt>
+                    <dd class="col-sm-7">{{ patient.sex }}</dd>
+
+                    <dt class="col-sm-5">Date de naissance</dt>
+                    <dd class="col-sm-7">{{ patient.date_of_birth or 'Non renseignée' }}</dd>
+
+                    <dt class="col-sm-5">Téléphone</dt>
+                    <dd class="col-sm-7">{{ patient.phone or 'Non renseigné' }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Informations administratives
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Structure</dt>
+                    <dd class="col-sm-7">{{ patient.health_facility.name }}</dd>
+
+                    <dt class="col-sm-5">Créé par</dt>
+                    <dd class="col-sm-7">{{ patient.created_by.get_full_name() }}</dd>
+
+                    <dt class="col-sm-5">Créé le</dt>
+                    <dd class="col-sm-7">{{ patient.created_at.strftime('%d/%m/%Y à %H:%M') }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">
+        Adresse
+    </div>
+    <div class="card-body">
+        <p class="mb-0">{{ patient.address or 'Non renseignée' }}</p>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Dossiers médicaux</span>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('medical_records.index', patient_id=patient.id) }}">
+            Voir les dossiers
+        </a>
+    </div>
+    <div class="card-body">
+        <p class="mb-0">
+            Consultez, créez et enrichissez les dossiers médicaux avec des consultations, diagnostics et traitements.
+        </p>
+    </div>
+</div>
+
+<hr>
+
+<form method="POST" action="{{ url_for('patients.delete', patient_id=patient.id) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer ce patient ?');">
+    <button type="submit" class="btn btn-danger">Supprimer le patient</button>
+</form>
+{% endblock %}

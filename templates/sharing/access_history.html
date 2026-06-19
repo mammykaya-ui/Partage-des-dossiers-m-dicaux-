@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Historique des accès{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Historique des accès</h1>
+        <p class="text-muted mb-0">Dossier : {{ record.title }}</p>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('medical_records.detail', patient_id=record.patient.id, record_id=record.id) }}">
+        Retour au dossier
+    </a>
+</div>
+
+{% if logs %}
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Action</th>
+                        <th>Utilisateur</th>
+                        <th>Structure</th>
+                        <th>Date</th>
+                        <th>Adresse IP</th>
+                        <th>Navigateur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                        <tr>
+                            <td>
+                                <span class="badge bg-primary">{{ log.action }}</span>
+                            </td>
+                            <td>{{ log.user.get_full_name() }}</td>
+                            <td>{{ log.facility.name if log.facility else '-' }}</td>
+                            <td>{{ log.accessed_at.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+                            <td>{{ log.ip_address or '-' }}</td>
+                            <td><small>{{ log.user_agent or '-' }}</small></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">Aucun accès enregistré pour ce dossier.</div>
+{% endif %}
+{% endblock %}

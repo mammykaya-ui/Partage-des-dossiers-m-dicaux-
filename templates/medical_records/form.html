@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if record %}Modifier{% else %}Créer{% endif %} - Dossier médical
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h1 class="h5 mb-0">
+                    {% if record %}Modifier le dossier médical{% else %}Nouveau dossier médical{% endif %}
+                </h1>
+            </div>
+
+            <div class="card-body">
+                {% set action = url_for('medical_records.edit', patient_id=patient.id, record_id=record.id) if record else url_for('medical_records.create', patient_id=patient.id) %}
+
+                <form method="POST" action="{{ action }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Titre du dossier</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ record.title if record else '' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="summary" class="form-label">Résumé médical</label>
+                        <textarea class="form-control" id="summary" name="summary" rows="6" required>{{ record.summary if record else '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            {% if record %}Enregistrer{% else %}Créer{% endif %}
+                        </button>
+                        <a class="btn btn-outline-secondary" href="{{ url_for('medical_records.index', patient_id=patient.id) }}">
+                            Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

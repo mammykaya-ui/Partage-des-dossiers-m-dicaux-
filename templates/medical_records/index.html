@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Dossiers médicaux - {{ patient.get_full_name() }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dossiers médicaux</h1>
+        <p class="text-muted mb-0">Patient : {{ patient.get_full_name() }} - {{ patient.national_id }}</p>
+    </div>
+
+    <a class="btn btn-primary" href="{{ url_for('medical_records.create', patient_id=patient.id) }}">
+        Nouveau dossier
+    </a>
+</div>
+
+<div class="mb-3">
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('patients.detail', patient_id=patient.id) }}">
+        Retour au patient
+    </a>
+</div>
+
+{% if records %}
+    <div class="row">
+        {% for record in records %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h2 class="h5">{{ record.title }}</h2>
+                        <p class="text-muted small mb-2">
+                            Créé le {{ record.created_at.strftime('%d/%m/%Y à %H:%M') }}
+                        </p>
+                        <p>{{ record.summary[:160] }}{% if record.summary|length > 160 %}...{% endif %}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <div class="btn-group btn-group-sm w-100">
+                            <a class="btn btn-outline-primary" href="{{ url_for('medical_records.detail', patient_id=patient.id, record_id=record.id) }}">
+                                Ouvrir
+                            </a>
+                            <a class="btn btn-outline-secondary" href="{{ url_for('medical_records.edit', patient_id=patient.id, record_id=record.id) }}">
+                                Modifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Aucun dossier médical n'existe encore pour ce patient.
+    </div>
+{% endif %}
+{% endblock %}
